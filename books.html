@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book Details</title>
+
+    <link rel="stylesheet" href="css/books.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-book-open-reader"></i>
+
+        <h2>Library Management System</h2>
+
+    </div>
+
+    <button class="back-btn"
+            onclick="goBack()">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back
+
+    </button>
+
+</header>
+
+<!-- ================= MAIN CONTAINER ================= -->
+
+<div class="container">
+
+    <!-- LEFT -->
+
+    <div class="book-image">
+
+       <img id="bookImage"
+        src=""
+        alt="Book Cover">
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="book-details">
+
+        <h1 id="title"></h1>
+        <p class="category">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <span id="theme"></span>
+
+        </p>
+
+        <div class="info">
+
+            <div class="info-box">
+
+                <h3>Author</h3>
+
+                <p id="author"></p>
+
+            </div>
+
+            <div class="info-box">
+
+                <h3>ISBN</h3>
+
+                <p id="isbn"></p>
+
+            </div>
+
+            <div class="info-box">
+
+                <h3>Publisher</h3>
+
+                <p id="publisher"></p>
+
+            </div>
+
+            <div class="info-box">
+
+                <h3>Language</h3>
+
+                <p id="language"></p>
+
+            </div>
+
+            <div class="info-box">
+
+                <h3>Pages</h3>
+
+                <p id="pages"></p>
+
+            </div>
+
+            <div class="info-box">
+
+                <h3>Published</h3>
+
+                <p id="published"></p>
+
+            </div>
+
+        </div>
+
+        <!-- Availability -->
+
+        <div class="availability">
+
+            <h3>Availability</h3>
+
+            <span class="available">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Available (<span id="copies"></span> Copies)
+
+            </span>
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="description">
+
+            <h3>Description</h3>
+
+            <p id="description"></p>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+            <button class="borrow" onclick="borrowBook()">
+
+                <i class="fa-solid fa-book"></i>
+
+                Borrow Book
+
+            </button>
+
+            <button class="cancel"
+                    onclick="goBack()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= RELATED BOOKS ================= -->
+
+<section class="related">
+
+    <h2>
+
+        <i class="fa-solid fa-book"></i>
+
+        Related Books
+
+    </h2>
+
+    <div class="related-books">
+
+        <div class="card">
+
+            <img src="https://m.media-amazon.com/images/I/81kqrwS1nNL.jpg"
+                 alt="Head First Java">
+
+            <h3>Head First Java</h3>
+
+            <p>Technology</p>
+
+            <button onclick="window.location.href='books.html'">
+
+                View Details
+
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://m.media-amazon.com/images/I/71UwSHSZRnS.jpg"
+                 alt="Effective Java">
+
+            <h3>Effective Java</h3>
+
+            <p>Technology</p>
+
+            <button onclick="window.location.href='books.html'">
+
+                View Details
+
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://m.media-amazon.com/images/I/91asIC1fRwL.jpg"
+                 alt="Spring Boot">
+
+            <h3>Spring Boot in Action</h3>
+
+            <p>Technology</p>
+
+            <button onclick="window.location.href='books.html'">
+
+                View Details
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+
+        © 2026 Library Management System
+
+    </p>
+
+</footer>
+<script src="js/books.js"></script>
+
+</body>
+
+</html>

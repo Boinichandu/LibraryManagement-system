@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Borrowed Books</title>
+
+    <link rel="stylesheet" href="css/myBorrowedBooks.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <i class="fa-solid fa-book-open-reader"></i>
+        <h2>Library Management System</h2>
+    </div>
+
+    <button onclick="window.location.href='dashboard.html'">
+        Dashboard
+    </button>
+</header>
+
+<section class="page-title">
+    <h1>My Borrowed Books</h1>
+</section>
+
+<section class="summary">
+    <div class="summary-card">
+        <h3>Total Borrowed</h3>
+        <p id="totalBorrowed">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Books Due</h3>
+        <p id="booksDue">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Reader Score</h3>
+        <p id="readerScore">80</p>
+    </div>
+</section>
+
+<section class="table-container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Borrow Date</th>
+                <th>Return Before</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="borrowTable">
+            <!-- Dynamic Data -->
+        </tbody>
+
+    </table>
+
+</section>
+
+<script src="js/myBorrowedBooks.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Return Book Request</title>
+
+    <link rel="stylesheet"
+          href="css/returnRequest.css">
+
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-book-open-reader"></i>
+
+            <h2>Library Management System</h2>
+
+        </div>
+
+        <button class="back-btn"
+                onclick="window.location.href='myBorrowedBooks.html'">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back
+
+        </button>
+
+    </header>
+
+    <!-- ================= PAGE TITLE ================= -->
+
+    <section class="page-title">
+
+        <h1>
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            Return Book Request
+
+        </h1>
+
+        <p>
+
+            Review the details below before submitting your return request.
+
+        </p>
+
+    </section>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="book-card">
+
+            <img src="https://m.media-amazon.com/images/I/41SH-SvWPxL.jpg"
+                 alt="Book Cover">
+
+            <h2>Clean Code</h2>
+
+            <p class="theme">Technology</p>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="request-card">
+
+            <h2>Book Information</h2>
+
+            <div class="details">
+
+                <div class="detail">
+
+                    <span>Title</span>
+
+                    <p>Clean Code</p>
+
+                </div>
+
+                <div class="detail">
+
+                    <span>Author</span>
+
+                    <p>Robert C. Martin</p>
+
+                </div>
+
+                <div class="detail">
+
+                    <span>ISBN</span>
+
+                    <p>978-0132350884</p>
+
+                </div>
+
+                <div class="detail">
+
+                    <span>Borrow Date</span>
+
+                    <p>06 Jul 2026</p>
+
+                </div>
+
+                <div class="detail">
+
+                    <span>Due Date</span>
+
+                    <p>20 Jul 2026</p>
+
+                </div>
+
+                <div class="detail">
+
+                    <span>Return Request Date</span>
+
+                    <p>18 Jul 2026</p>
+
+                </div>
+
+            </div>
+
+            <!-- Book Condition -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Book Condition
+
+                </label>
+
+                <select>
+
+                    <option>Select Book Condition</option>
+
+                    <option>Excellent</option>
+
+                    <option>Good</option>
+
+                    <option>Fair</option>
+
+                    <option>Damaged</option>
+
+                </select>
+
+            </div>
+
+            <!-- Remarks -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Remarks (Optional)
+
+                </label>
+
+                <textarea
+                    rows="4"
+                    placeholder="Write any remarks about the book..."></textarea>
+
+            </div>
+
+            <!-- Return Policy -->
+
+            <div class="policy">
+
+                <h3>
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Return Request Policy
+
+                </h3>
+
+                <ul>
+
+                    <li>Submit your return request before visiting the library.</li>
+
+                    <li>Bring the same book to the library.</li>
+
+                    <li>The librarian will verify the returned book.</li>
+
+                    <li>Your Reader Score will be updated after verification.</li>
+
+                    <li>If the book is damaged, additional charges may apply.</li>
+
+                </ul>
+
+            </div>
+
+            <!-- Agreement -->
+
+            <div class="agree">
+
+                <input type="checkbox">
+
+                <label>
+
+                    I confirm that the above information is correct.
+
+                </label>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="buttons">
+
+                <button class="submit-btn">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Submit Return Request
+
+                </button>
+
+                <button class="cancel-btn"
+                        onclick="window.location.href='myBorrowedBooks.html'">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,436 @@
+/* ==========================================
+            GOOGLE FONT
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    color:#333;
+}
+
+/* ==========================================
+                HEADER
+========================================== */
+
+header{
+
+    background:#1d3557;
+    color:#fff;
+
+    padding:18px 50px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+}
+
+.logo i{
+
+    font-size:32px;
+    color:#ffd166;
+
+}
+
+.logo h2{
+
+    font-size:28px;
+
+}
+
+.back-btn{
+
+    background:#fff;
+    color:#1d3557;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:#ffd166;
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================================
+                PAGE TITLE
+========================================== */
+
+.page-title{
+
+    text-align:center;
+
+    margin:40px 20px;
+
+}
+
+.page-title h1{
+
+    font-size:36px;
+
+    color:#1d3557;
+
+    margin-bottom:10px;
+
+}
+
+.page-title p{
+
+    color:#666;
+
+    font-size:17px;
+
+}
+
+/* ==========================================
+                SUMMARY
+========================================== */
+
+.summary{
+
+    width:90%;
+
+    margin:30px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+.summary-card{
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.summary-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.summary-card i{
+
+    font-size:40px;
+
+    color:#1d3557;
+
+    margin-bottom:15px;
+
+}
+
+.summary-card h3{
+
+    margin-bottom:10px;
+
+    color:#444;
+
+}
+
+.summary-card p{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:#2563eb;
+
+}
+
+/* ==========================================
+                TABLE
+========================================== */
+
+.table-container{
+
+    width:95%;
+
+    margin:40px auto;
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:#fff;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+thead{
+
+    background:#1d3557;
+
+    color:#fff;
+
+}
+
+th{
+
+    padding:18px;
+
+    text-align:left;
+
+}
+
+td{
+
+    padding:18px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+tbody tr:hover{
+
+    background:#f8fbff;
+
+}
+
+/* ==========================================
+                STATUS
+========================================== */
+
+.borrowed{
+
+    background:#d1fae5;
+
+    color:#047857;
+
+    padding:8px 15px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+.due{
+
+    background:#fef3c7;
+
+    color:#b45309;
+
+    padding:8px 15px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+.overdue{
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+    padding:8px 15px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+/* ==========================================
+                BUTTON
+========================================== */
+
+.return-btn{
+
+    background:#2563eb;
+
+    color:#fff;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.return-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================================
+                RULES
+========================================== */
+
+.rules{
+
+    width:90%;
+
+    margin:50px auto;
+
+    background:#fff;
+
+    padding:30px;
+
+    border-left:6px solid #f59e0b;
+
+    border-radius:12px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.rules h2{
+
+    color:#b45309;
+
+    margin-bottom:20px;
+
+}
+
+.rules ul{
+
+    padding-left:20px;
+
+}
+
+.rules li{
+
+    margin-bottom:12px;
+
+    line-height:1.8;
+
+}
+
+/* ==========================================
+                FOOTER
+========================================== */
+
+footer{
+
+    margin-top:40px;
+
+    background:#1d3557;
+
+    color:#fff;
+
+    text-align:center;
+
+    padding:20px;
+
+}
+
+/* ==========================================
+            RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+    header{
+
+        padding:20px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+
+        text-align:center;
+
+    }
+
+    .page-title h1{
+
+        font-size:30px;
+
+    }
+
+    table{
+
+        min-width:900px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .summary{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .summary-card{
+
+        padding:20px;
+
+    }
+
+}

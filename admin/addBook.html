@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Book</title>
+
+    <link rel="stylesheet"
+          href="../css/admin/addBook.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-book-open-reader"></i>
+
+        <h2>Library Management System</h2>
+
+    </div>
+
+    <button class="back-btn"
+            onclick="goBack()">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Dashboard
+
+    </button>
+
+</header>
+
+<!-- ================= PAGE TITLE ================= -->
+
+<section class="title">
+
+    <h1>
+
+        <i class="fa-solid fa-square-plus"></i>
+
+        Add New Book
+
+    </h1>
+
+    <p>
+
+        Enter all the required information to add a new book to the library.
+
+    </p>
+
+</section>
+
+<!-- ================= FORM ================= -->
+
+<section class="form-container">
+
+    <form id="bookForm">
+
+        <!-- Image -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-image"></i>
+
+                Book Image URL
+
+            </label>
+
+            <input type="text"
+                   id="image"
+                   placeholder="Enter image URL">
+
+        </div>
+
+        <!-- Title -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-book"></i>
+
+                Book Title
+
+            </label>
+
+            <input type="text"
+                   id="title"
+                   placeholder="Enter book title">
+
+        </div>
+
+        <!-- Author -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-user-pen"></i>
+
+                Author
+
+            </label>
+
+            <input type="text"
+                   id="author"
+                   placeholder="Enter author name">
+
+        </div>
+
+        <!-- ISBN -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-barcode"></i>
+
+                ISBN
+
+            </label>
+
+            <input type="text"
+                   id="isbn"
+                   placeholder="Enter ISBN">
+
+        </div>
+
+        <!-- Theme -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                Theme
+
+            </label>
+
+            <select id="theme">
+
+                <option>Technology</option>
+
+                <option>Fiction</option>
+
+                <option>Romance</option>
+
+                <option>Adventure</option>
+
+                <option>Moral</option>
+
+                <option>History</option>
+
+                <option>Science</option>
+
+            </select>
+
+        </div>
+
+        <!-- Publisher -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-building"></i>
+
+                Publisher
+
+            </label>
+
+            <input type="text"
+                   id="publisher"
+                   placeholder="Publisher">
+
+        </div>
+
+        <!-- Language -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-language"></i>
+
+                Language
+
+            </label>
+
+            <input type="text"
+                   id="language"
+                   placeholder="Language">
+
+        </div>
+
+        <!-- Pages -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                Number of Pages
+
+            </label>
+
+            <input type="number"
+                   id="pages"
+                   placeholder="Pages">
+
+        </div>
+
+        <!-- Published -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-calendar"></i>
+
+                Published Year
+
+            </label>
+
+            <input type="number"
+                   id="publishedYear"
+                   placeholder="Published Year">
+
+        </div>
+
+        <!-- Copies -->
+
+        <div class="input-group">
+
+            <label>
+
+                <i class="fa-solid fa-book-copy"></i>
+
+                Available Copies
+
+            </label>
+
+            <input type="number"
+                   id="copies"
+                   placeholder="Available Copies">
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="input-group full-width">
+
+            <label>
+
+                <i class="fa-solid fa-align-left"></i>
+
+                Description
+
+            </label>
+
+            <textarea id="description"
+                      rows="6"
+                      placeholder="Write book description..."></textarea>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+            <button type="button"
+                    class="save-btn"
+                    onclick="saveBook()">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Book
+
+            </button>
+
+            <button type="button"
+                    class="cancel-btn"
+                    onclick="goBack()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+
+        © 2026 Library Management System
+
+    </p>
+
+</footer>
+
+<script src="../js/admin/addBook.js"></script>
+
+</body>
+
+</html>

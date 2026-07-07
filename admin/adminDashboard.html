@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="../css/admin/adminDashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-book-open-reader"></i>
+
+        <h2>Library Management System</h2>
+
+    </div>
+
+    <div class="admin-info">
+
+        <i class="fa-solid fa-user-shield"></i>
+
+        <span>Library Admin</span>
+
+    </div>
+
+</header>
+
+<!-- ================= WELCOME ================= -->
+
+<section class="welcome">
+
+    <h1>Welcome, Library Admin 👋</h1>
+
+    <p>Manage books, users and library requests from one place.</p>
+
+</section>
+
+<!-- ================= SUMMARY ================= -->
+
+<section class="summary">
+
+    <div class="summary-card">
+
+        <i class="fa-solid fa-book"></i>
+
+        <h3>Total Books</h3>
+
+        <p id="totalBooks">120</p>
+
+    </div>
+
+    <div class="summary-card">
+
+        <i class="fa-solid fa-users"></i>
+
+        <h3>Total Users</h3>
+
+        <p id="totalUsers">58</p>
+
+    </div>
+
+    <div class="summary-card">
+
+        <i class="fa-solid fa-book-open"></i>
+
+        <h3>Borrowed Books</h3>
+
+        <p id="borrowedBooks">32</p>
+
+    </div>
+
+    <div class="summary-card">
+
+        <i class="fa-solid fa-hourglass-half"></i>
+
+        <h3>Pending Requests</h3>
+
+        <p id="pendingRequests">7</p>
+
+    </div>
+
+</section>
+
+<!-- ================= MENU ================= -->
+
+<section class="menu">
+
+    <div class="card"
+         onclick="goToAddBook()">
+
+        <i class="fa-solid fa-square-plus"></i>
+
+        <h3>Add Book</h3>
+
+        <p>Add a new book to the library.</p>
+
+    </div>
+
+    <div class="card"
+         onclick="goToManageBooks()">
+
+        <i class="fa-solid fa-book"></i>
+
+        <h3>Manage Books</h3>
+
+        <p>Update or delete books.</p>
+
+    </div>
+
+    <div class="card"
+         onclick="goToBorrowRequests()">
+
+        <i class="fa-solid fa-book-bookmark"></i>
+
+        <h3>Borrow Requests</h3>
+
+        <p>Approve or reject borrow requests.</p>
+
+    </div>
+
+    <div class="card"
+         onclick="goToReturnRequests()">
+
+        <i class="fa-solid fa-rotate-left"></i>
+
+        <h3>Return Requests</h3>
+
+        <p>Accept returned books.</p>
+
+    </div>
+
+    <div class="card"
+         onclick="goToManageUsers()">
+
+        <i class="fa-solid fa-users"></i>
+
+        <h3>Manage Users</h3>
+
+        <p>View registered users.</p>
+
+    </div>
+
+    <div class="card"
+         onclick="goToReports()">
+
+        <i class="fa-solid fa-chart-column"></i>
+
+        <h3>Reports</h3>
+
+        <p>Library statistics and reports.</p>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <button class="logout"
+            onclick="logout()">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </button>
+
+    <p>
+
+        © 2026 Library Management System
+
+    </p>
+
+</footer>
+
+<script src="../js/admin/adminDashboard.js"></script>
+
+</body>
+
+</html>

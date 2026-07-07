@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        <i class="fa-solid fa-book-open-reader"></i>
+        <h2>Library Management System</h2>
+    </div>
+
+    <div class="profile">
+
+    
+    <div class="profile-icon" onclick="goToProfile()">
+        <i class="fa-solid fa-user"></i>
+        <p>Profile</p>  
+    </div>
+    
+    
+    <div class="notification-icon" onclick="goToNotifications()">
+        <i class="fa-solid fa-bell"></i>
+        <p>Notifications</p>
+    </div>
+
+    <button class="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+    </button>
+
+    </div>
+
+
+</header>
+
+
+
+
+
+<section class="search-section">
+
+    <h2>Search Books</h2>
+
+    <div class="search-box">
+
+        <input
+        type="text"  id="searchInput"
+        placeholder="Search by title, author or ISBN">
+
+        <button onclick="searchBook()">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+<section class="themes">
+
+    <h2>📚 Browse By Theme</h2>
+
+    <div class="theme-buttons">
+
+        <button class="theme-btn active">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>All</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-laptop-code"></i>
+            <span>Technology</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-heart"></i>
+            <span>Love</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Narrative</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-brain"></i>
+            <span>Moral</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-user-secret"></i>
+            <span>Mystery</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-ghost"></i>
+            <span>Horror</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-hat-wizard"></i>
+            <span>Fantasy</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-flask"></i>
+            <span>Science</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-landmark"></i>
+            <span>History</span>
+        </button>
+
+        <button class="theme-btn">
+            <i class="fa-solid fa-user"></i>
+            <span>Biography</span>
+        </button>
+
+    </div>
+
+</section>
+
+<section class="recommended-books">
+
+    <h2>Recommended Books</h2>
+
+    <div class="book-grid">
+
+        <div class="book-card">
+            <h3>Clean Code</h3>
+            <p>Technology</p>
+            <button onclick="window.location.href='books.html'">
+            View Details
+            </button>
+        </div>
+
+        <div class="book-card">
+            <h3>The Alchemist</h3>
+            <p>Adventure</p>
+            <button onclick="window.location.href='books.html'">View Details</button>
+        </div>
+
+        <div class="book-card">
+            <h3>Wings of Fire</h3>
+            <p>Biography</p>
+            <button onclick="window.location.href='books.html'">View Details</button>
+        </div>
+
+        <div class="book-card">
+            <h3>Harry Potter</h3>
+            <p>Fantasy</p>
+            <button onclick="window.location.href='books.html'">View Details</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cards">
+
+    <div class="card">
+        <i class="fa-solid fa-book"></i>
+        <h3>Borrowed Books</h3>
+        <span>3</span>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-circle-check"></i>
+        <h3>Books Read</h3>
+        <span>18</span>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-clock"></i>
+        <h3>Books to Return</h3>
+        <span>2</span>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h3>Next Due Date</h3>
+        <span>05 Jul 2026</span>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-trophy"></i>
+        <h3>Reader Score</h3>
+        <span>92 / 100</span>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-book-open"></i>
+        <h3>Available Books</h3>
+        <span>245</span>
+    </div>
+
+</section>
+
+
+<section class="content">
+
+    <div class="borrowed">
+
+        <h2>Recently Borrowed</h2>
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Book Name</th>
+
+                <th>Borrow Date</th>
+
+                <th>Status</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr>
+
+                <td>Spring Boot in Action</td>
+
+                <td>20 Jun 2026</td>
+
+                <td>Borrowed</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Java Programming</td>
+
+                <td>18 Jun 2026</td>
+
+                <td>Borrowed</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Clean Code</td>
+
+                <td>15 Jun 2026</td>
+
+                <td>Borrowed</td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="notifications">
+
+    <h2>Notifications</h2>
+
+    <div class="notification warning">
+
+        <i class="fa-solid fa-bell"></i>
+
+        Return <strong>"Spring Boot in Action"</strong> within <strong>2 days</strong> to avoid a Reader Score deduction.
+
+    </div>
+
+    <div class="notification success">
+
+        <i class="fa-solid fa-star"></i>
+
+        Great job! You earned <strong>+5 Reader Score</strong> for returning your previous book on time.
+
+    </div>
+
+    <div class="notification info">
+
+        <i class="fa-solid fa-clock"></i>
+
+        Returning books after the due date will reduce your Reader Score by <strong>5 points</strong>.
+
+    </div>
+
+    <div class="notification danger">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+        If your <strong>Reader Score</strong> falls below <strong>75</strong>, you must pay any overdue fine before you can borrow another book.
+
+    </div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 Library Management System. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

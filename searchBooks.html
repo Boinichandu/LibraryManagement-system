@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Books</title>
+
+    <link rel="stylesheet" href="css/searchBooks.css">
+
+</head>
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+
+        📚 Library Management System
+
+    </div>
+
+    <button onclick="window.location.href='dashboard.html'">
+        Dashboard
+    </button>
+
+</header>
+
+
+<section class="search-section">
+
+    <h1>Search Books</h1>
+
+    <input 
+        type="text"
+        id="searchInput"
+        placeholder="Search book name..."
+    >
+
+    <button onclick="searchBook()">
+        Search
+    </button>
+
+</section>
+
+
+<section class="books-container">
+
+
+    <div class="book-card">
+
+
+        <img src="https://m.media-amazon.com/images/I/41SH-SvWPxL.jpg">
+
+
+        <h2>Clean Code</h2>
+
+
+        <p>
+            Robert C. Martin
+        </p>
+
+
+        <p>
+            Technology
+        </p>
+
+
+        <button onclick="viewBookDetails('978-0132350884')">
+
+            View More Details
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <div class="book-card">
+
+
+        <img src="https://m.media-amazon.com/images/I/81kqrwS1nNL.jpg">
+
+
+        <h2>Head First Java</h2>
+
+
+        <p>
+            Kathy Sierra
+        </p>
+
+
+        <p>
+            Technology
+        </p>
+
+
+        <button onclick="viewBookDetails('978-0596009205')">
+
+            View More Details
+
+        </button>
+
+
+    </div>
+
+
+
+</section>
+
+
+
+<script src="js/searchBooks.js"></script>
+
+
+</body>
+
+</html>

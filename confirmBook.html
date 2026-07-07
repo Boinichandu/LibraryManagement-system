@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Confirm Borrow</title>
+
+    <link rel="stylesheet" href="css/confirmBook.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-book-open-reader"></i>
+
+            <h2>Library Management System</h2>
+
+        </div>
+
+        <button class="back-btn"
+            onclick="window.location.href='books.html'">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back
+
+        </button>
+
+    </header>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="book-card">
+
+            <img src="https://m.media-amazon.com/images/I/41SH-SvWPxL.jpg"
+                alt="Book Cover">
+
+            <h2>Clean Code</h2>
+
+            <p class="theme">Technology</p>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="details-card">
+
+            <h2>
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Confirm Book Borrowing
+
+            </h2>
+
+            <div class="details">
+
+                <div class="row">
+
+                    <span>Title</span>
+
+                    <p>Clean Code</p>
+
+                </div>
+
+                <div class="row">
+
+                    <span>Author</span>
+
+                    <p>Robert C. Martin</p>
+
+                </div>
+
+                <div class="row">
+
+                    <span>ISBN</span>
+
+                    <p>978-0132350884</p>
+
+                </div>
+
+                <div class="row">
+
+                    <span>Publisher</span>
+
+                    <p>Prentice Hall</p>
+
+                </div>
+
+                <div class="row">
+
+                    <span>Language</span>
+
+                    <p>English</p>
+
+                </div>
+
+                <div class="row">
+
+                    <span>Available Copies</span>
+
+                    <p>12</p>
+
+                </div>
+
+                <div class="row">
+
+                    <span>Borrow Date</span>
+
+                    <p>06 Jul 2026</p>
+
+                </div>
+
+                <div class="row">
+
+                    <span>Return Before</span>
+
+                    <p>20 Jul 2026</p>
+
+                </div>
+
+                <div class="row">
+
+                    <span>Borrow Duration</span>
+
+                    <p>14 Days</p>
+
+                </div>
+
+            </div>
+
+            <!-- Library Rules -->
+
+            <div class="rules">
+
+                <h3>
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    Library Rules
+
+                </h3>
+
+                <ul>
+
+                    <li>Return the book on or before the due date.</li>
+
+                    <li>Late returns reduce your Reader Score.</li>
+
+                    <li>If your Reader Score falls below <strong>75</strong>, you must pay the fine before borrowing another book.</li>
+
+                    <li>Handle library books carefully.</li>
+
+                    <li>Damaged books may result in additional charges.</li>
+
+                </ul>
+
+            </div>
+
+            <!-- Agreement -->
+
+            <div class="agree">
+
+                <input type="checkbox" id="agree">
+
+                <label for="agree">
+
+                    I agree to follow the Library Rules.
+
+                </label>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="buttons">
+
+                <button class="confirm" onclick="confirmBorrow()">
+
+                    <i class="fa-solid fa-book"></i>
+
+                    Confirm Borrow
+
+                </button>
+
+                <button class="cancel"
+                    onclick="window.location.href='books.html'">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/confirmBook.js"></script>
+
+</body>
+
+</html>

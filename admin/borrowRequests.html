@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Borrow Requests</title>
+
+    <link rel="stylesheet"
+          href="../css/admin/borrowRequests.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-book-open-reader"></i>
+
+        <h2>Library Management System</h2>
+
+    </div>
+
+    <button class="back-btn"
+            onclick="goDashboard()">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Dashboard
+
+    </button>
+
+</header>
+
+<!-- ================= PAGE TITLE ================= -->
+
+<section class="page-title">
+
+    <h1>
+
+        <i class="fa-solid fa-book-bookmark"></i>
+
+        Borrow Requests
+
+    </h1>
+
+    <p>
+
+        Approve or reject users' book borrowing requests.
+
+    </p>
+
+</section>
+
+<!-- ================= SUMMARY ================= -->
+
+<section class="summary">
+
+    <div class="summary-card">
+
+        <i class="fa-solid fa-hourglass-half"></i>
+
+        <h3>Pending Requests</h3>
+
+        <p id="pendingCount">0</p>
+
+    </div>
+
+</section>
+
+<!-- ================= SEARCH ================= -->
+
+<section class="search-section">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by user or book..."
+        onkeyup="searchRequests()">
+
+</section>
+
+<!-- ================= REQUEST LIST ================= -->
+
+<section
+    class="request-container"
+    id="requestContainer">
+
+    <!-- Requests will be added dynamically -->
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+
+        © 2026 Library Management System
+
+    </p>
+
+</footer>
+
+<script src="../js/admin/borrowRequests.js"></script>
+
+</body>
+
+</html>

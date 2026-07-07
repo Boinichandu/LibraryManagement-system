@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Profile</title>
+
+    <link rel="stylesheet" href="css/profile.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-book-open-reader"></i>
+
+            <h2>Library Management System</h2>
+
+        </div>
+
+        <button class="back-btn"
+                onclick="window.location.href='dashboard.html'">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Dashboard
+
+        </button>
+
+    </header>
+
+    <!-- ================= PROFILE SECTION ================= -->
+
+    <section class="profile-container">
+
+        <!-- LEFT CARD -->
+        <div class="profile-card">
+
+            <div class="avatar">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+            <h2>User Profile</h2>
+
+            <p class="status active">Active Member</p>
+
+            <div class="score">
+
+                <h3>Reader Score</h3>
+
+                <p>92 / 100</p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT DETAILS -->
+        <div class="details-card">
+
+            <h2>Account Information</h2>
+
+            <div class="info">
+
+                <div class="row">
+                    <span>Full Name</span>
+                    <p>Library User</p>
+                </div>
+
+                <div class="row">
+                    <span>Email</span>
+                    <p>user@email.com</p>
+                </div>
+
+                <div class="row">
+                    <span>Mobile</span>
+                    <p>9876543210</p>
+                </div>
+
+                <div class="row">
+                    <span>Total Borrowed</span>
+                    <p>18 Books</p>
+                </div>
+
+                <div class="row">
+                    <span>Currently Borrowed</span>
+                    <p>3 Books</p>
+                </div>
+
+                <div class="row">
+                    <span>Overdue Books</span>
+                    <p>1 Book</p>
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="buttons">
+
+                <button class="edit">
+                    <i class="fa-solid fa-pen"></i>
+                    Edit Profile
+                </button>
+
+                <button class="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

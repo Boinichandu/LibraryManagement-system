@@ -1,0 +1,435 @@
+/*=========================================
+            GOOGLE FONT
+=========================================*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    color:#333;
+}
+
+/*=========================================
+                HEADER
+=========================================*/
+
+header{
+    background:#1d3557;
+    color:#fff;
+    padding:18px 60px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo i{
+    font-size:34px;
+    color:#ffd166;
+}
+
+.logo h2{
+    font-size:28px;
+}
+
+.back-btn{
+
+    border:none;
+    outline:none;
+
+    background:#fff;
+    color:#1d3557;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+}
+
+.back-btn:hover{
+
+    background:#ffd166;
+
+    transform:translateY(-3px);
+
+}
+
+/*=========================================
+            MAIN CONTAINER
+=========================================*/
+
+.container{
+
+    width:90%;
+
+    margin:45px auto;
+
+    display:grid;
+
+    grid-template-columns:320px 1fr;
+
+    gap:35px;
+
+}
+
+/*=========================================
+              BOOK CARD
+=========================================*/
+
+.book-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+
+}
+
+.book-card img{
+
+    width:100%;
+
+    border-radius:15px;
+
+    transition:.4s;
+
+}
+
+.book-card img:hover{
+
+    transform:scale(1.05);
+
+}
+
+.book-card h2{
+
+    margin-top:25px;
+
+    color:#1d3557;
+
+}
+
+.theme{
+
+    margin-top:10px;
+
+    display:inline-block;
+
+    background:#457b9d;
+
+    color:#fff;
+
+    padding:8px 18px;
+
+    border-radius:25px;
+
+    font-size:15px;
+
+}
+
+/*=========================================
+            DETAILS CARD
+=========================================*/
+
+.details-card{
+
+    background:#fff;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+
+}
+
+.details-card h2{
+
+    color:#1d3557;
+
+    margin-bottom:30px;
+
+}
+
+.details{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+}
+
+.row{
+
+    background:#f8fbff;
+
+    border-left:5px solid #457b9d;
+
+    border-radius:10px;
+
+    padding:18px;
+
+    transition:.3s;
+
+}
+
+.row:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+}
+
+.row span{
+
+    font-weight:600;
+
+    color:#1d3557;
+
+    display:block;
+
+    margin-bottom:8px;
+
+}
+
+.row p{
+
+    color:#555;
+
+}
+
+/*=========================================
+            LIBRARY RULES
+=========================================*/
+
+.rules{
+
+    margin-top:35px;
+
+    background:#fff8e1;
+
+    border-left:6px solid #f4b400;
+
+    padding:25px;
+
+    border-radius:12px;
+
+}
+
+.rules h3{
+
+    color:#d97706;
+
+    margin-bottom:15px;
+
+}
+
+.rules ul{
+
+    padding-left:20px;
+
+}
+
+.rules li{
+
+    margin-bottom:12px;
+
+    line-height:1.7;
+
+}
+
+/*=========================================
+             AGREEMENT
+=========================================*/
+
+.agree{
+
+    margin-top:30px;
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:10px;
+
+}
+
+.agree input{
+
+    margin-top:4px;
+
+    cursor:pointer;
+
+}
+
+.agree label{
+
+    line-height:1.6;
+
+}
+
+/*=========================================
+               BUTTONS
+=========================================*/
+
+.buttons{
+
+    margin-top:35px;
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.confirm{
+
+    flex:1;
+
+    border:none;
+
+    background:#2e7d32;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    transition:.3s;
+
+}
+
+.confirm:hover{
+
+    background:#1b5e20;
+
+    transform:translateY(-3px);
+
+}
+
+.cancel{
+
+    flex:1;
+
+    border:none;
+
+    background:#e63946;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    transition:.3s;
+
+}
+
+.cancel:hover{
+
+    background:#b5172d;
+
+    transform:translateY(-3px);
+
+}
+
+/*=========================================
+             RESPONSIVE
+=========================================*/
+
+@media(max-width:950px){
+
+    .container{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+
+        text-align:center;
+
+        padding:20px;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+    }
+
+    .confirm,
+    .cancel{
+
+        width:100%;
+
+    }
+
+}
+
+@media(max-width:500px){
+
+    .details{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .details-card{
+
+        padding:20px;
+
+    }
+
+    .book-card{
+
+        padding:20px;
+
+    }
+
+}

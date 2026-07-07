@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications</title>
+
+    <link rel="stylesheet" href="css/notification.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-book-open-reader"></i>
+
+            <h2>Library Management System</h2>
+
+        </div>
+
+        <button class="back-btn"
+                onclick="window.location.href='dashboard.html'">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Dashboard
+
+        </button>
+
+    </header>
+
+    <!-- ================= TITLE ================= -->
+
+    <section class="page-title">
+
+        <h1>
+            <i class="fa-solid fa-bell"></i>
+            Notifications
+        </h1>
+
+        <p>
+            Stay updated with your borrowing activity and library alerts.
+        </p>
+
+    </section>
+
+    <!-- ================= NOTIFICATIONS ================= -->
+
+    <div class="container">
+
+        <!-- Notification Card -->
+        <div class="card success">
+
+            <div class="icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="content">
+
+                <h3>Book Borrowed Successfully</h3>
+
+                <p>
+                    "Clean Code" has been borrowed successfully.
+                    Return before <b>20 Jul 2026</b>.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Notification Card -->
+        <div class="card warning">
+
+            <div class="icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <div class="content">
+
+                <h3>Due Date Reminder</h3>
+
+                <p>
+                    "Spring Boot in Action" is due in <b>2 days</b>.
+                    Please return it on time to avoid penalty.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Notification Card -->
+        <div class="card danger">
+
+            <div class="icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div class="content">
+
+                <h3>Overdue Book Alert</h3>
+
+                <p>
+                    "Head First Java" is overdue.
+                    Your Reader Score will be reduced if not returned immediately.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Notification Card -->
+        <div class="card info">
+
+            <div class="icon">
+                <i class="fa-solid fa-rotate-left"></i>
+            </div>
+
+            <div class="content">
+
+                <h3>Return Request Status</h3>
+
+                <p>
+                    Your return request for "Clean Code"
+                    is waiting for library confirmation.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Notification Card -->
+        <div class="card score">
+
+            <div class="icon">
+                <i class="fa-solid fa-star"></i>
+            </div>
+
+            <div class="content">
+
+                <h3>Reader Score Update</h3>
+
+                <p>
+                    You earned +5 Reader Score for returning a book on time.
+                    Current Score: <b>92</b>.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

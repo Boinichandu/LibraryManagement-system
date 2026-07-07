@@ -1,0 +1,561 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:#f4f7fc;
+
+    color:#333;
+
+}
+
+/* ===========================
+        HEADER
+=========================== */
+
+header{
+
+    background:#1d3557;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 60px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.logo i{
+
+    font-size:34px;
+
+    color:#ffd166;
+
+}
+
+.logo h2{
+
+    font-size:28px;
+
+}
+
+.back-btn{
+
+    border:none;
+
+    background:white;
+
+    color:#1d3557;
+
+    padding:12px 22px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:#ffd166;
+
+    transform:translateY(-3px);
+
+}
+
+/* ===========================
+      MAIN CONTAINER
+=========================== */
+
+.container{
+
+    width:90%;
+
+    margin:50px auto;
+
+    display:grid;
+
+    grid-template-columns:350px 1fr;
+
+    gap:40px;
+
+}
+
+/* ===========================
+      BOOK IMAGE
+=========================== */
+
+.book-image{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.book-image img{
+
+    width:100%;
+
+    border-radius:15px;
+
+    transition:.4s;
+
+}
+
+.book-image img:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ===========================
+      BOOK DETAILS
+=========================== */
+
+.book-details{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.book-details h1{
+
+    color:#1d3557;
+
+    margin-bottom:10px;
+
+    font-size:34px;
+
+}
+
+.category{
+
+    display:inline-block;
+
+    background:#e8f1ff;
+
+    color:#1d3557;
+
+    padding:10px 18px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+    margin-bottom:30px;
+
+}
+
+.category i{
+
+    margin-right:8px;
+
+}
+
+/* ===========================
+        INFO BOXES
+=========================== */
+
+.info{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+.info-box{
+
+    background:#f8fbff;
+
+    border-left:5px solid #457b9d;
+
+    border-radius:10px;
+
+    padding:18px;
+
+    transition:.3s;
+
+}
+
+.info-box:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+}
+
+.info-box h3{
+
+    color:#1d3557;
+
+    margin-bottom:8px;
+
+}
+
+.info-box p{
+
+    color:#555;
+
+}
+
+/* ===========================
+      AVAILABILITY
+=========================== */
+
+.availability{
+
+    margin-top:35px;
+
+}
+
+.availability h3{
+
+    color:#1d3557;
+
+    margin-bottom:12px;
+
+}
+
+.available{
+
+    display:inline-block;
+
+    background:#d4edda;
+
+    color:#155724;
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+}
+
+.available i{
+
+    margin-right:8px;
+
+}
+
+/* ===========================
+      DESCRIPTION
+=========================== */
+
+.description{
+
+    margin-top:35px;
+
+}
+
+.description h3{
+
+    color:#1d3557;
+
+    margin-bottom:15px;
+
+}
+
+.description p{
+
+    color:#555;
+
+    line-height:1.8;
+
+    text-align:justify;
+
+}
+
+/* ===========================
+        BUTTONS
+=========================== */
+
+.buttons{
+
+    margin-top:35px;
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.borrow{
+
+    background:#457b9d;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.borrow:hover{
+
+    background:#1d3557;
+
+    transform:translateY(-3px);
+
+}
+
+.cancel{
+
+    background:#e63946;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.cancel:hover{
+
+    background:#b5172d;
+
+    transform:translateY(-3px);
+
+}
+
+/* ===========================
+      RELATED BOOKS
+=========================== */
+
+.related{
+
+    width:90%;
+
+    margin:60px auto;
+
+}
+
+.related h2{
+
+    color:#1d3557;
+
+    margin-bottom:30px;
+
+}
+
+.related-books{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.card img{
+
+    width:120px;
+
+    height:170px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    margin-bottom:15px;
+
+}
+
+.card h3{
+
+    color:#1d3557;
+
+    margin-bottom:10px;
+
+}
+
+.card p{
+
+    color:#666;
+
+    margin-bottom:18px;
+
+}
+
+.card button{
+
+    border:none;
+
+    background:#457b9d;
+
+    color:white;
+
+    padding:10px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.card button:hover{
+
+    background:#1d3557;
+
+}
+
+/* ===========================
+        FOOTER
+=========================== */
+
+footer{
+
+    margin-top:60px;
+
+    background:#1d3557;
+
+    color:white;
+
+    text-align:center;
+
+    padding:18px;
+
+}
+
+/* ===========================
+      RESPONSIVE
+=========================== */
+
+@media(max-width:900px){
+
+    .container{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+
+        text-align:center;
+
+        padding:20px;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+    }
+
+    .borrow,
+    .cancel{
+
+        width:100%;
+
+    }
+
+    .related-books{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
