@@ -4,6 +4,14 @@ function goToProfile(){
 function goToNotifications(){
     window.location.href = "notification.html";
 }
+function logout() {
+    const confirmLogout = confirm("Are you sure you want to logout?");
+    if (!confirmLogout) {
+        return;
+    }
+    localStorage.clear();
+    window.location.href = "login.html";
+}
 function searchBook() {
 
     let query = document.getElementById("searchInput").value;

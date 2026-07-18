@@ -1,30 +1,16 @@
-// ===============================
-// Load books from localStorage
-// ===============================
+async function saveBook() {
 
-let books = JSON.parse(localStorage.getItem("allBooks")) || [];
-
-// ===============================
-// Save Book
-// ===============================
-
-function saveBook() {
-
-    let image = document.getElementById("image").value.trim();
-    let title = document.getElementById("title").value.trim();
-    let author = document.getElementById("author").value.trim();
-    let isbn = document.getElementById("isbn").value.trim();
-    let theme = document.getElementById("theme").value;
-    let publisher = document.getElementById("publisher").value.trim();
-    let language = document.getElementById("language").value.trim();
-    let pages = document.getElementById("pages").value;
-    let publishedYear = document.getElementById("publishedYear").value;
-    let copies = document.getElementById("copies").value;
-    let description = document.getElementById("description").value.trim();
-
-    // ===============================
-    // Validation
-    // ===============================
+    const image = document.getElementById("image").value.trim();
+    const title = document.getElementById("title").value.trim();
+    const author = document.getElementById("author").value.trim();
+    const isbn = document.getElementById("isbn").value.trim();
+    const category = document.getElementById("theme").value;
+    const publisher = document.getElementById("publisher").value.trim();
+    const language = document.getElementById("language").value.trim();
+    const pages = Number(document.getElementById("pages").value);
+    const publishedYear = Number(document.getElementById("publishedYear").value);
+    const availableCopies = Number(document.getElementById("copies").value);
+    const description = document.getElementById("description").value.trim();
 
     if (
         image === "" ||
@@ -33,64 +19,49 @@ function saveBook() {
         isbn === "" ||
         publisher === "" ||
         language === "" ||
-        pages === "" ||
-        publishedYear === "" ||
-        copies === "" ||
+        !pages ||
+        !publishedYear ||
+        !availableCopies ||
         description === ""
     ) {
-
         alert("Please fill all fields.");
-
         return;
     }
 
-    // ===============================
-    // Check duplicate ISBN
-    // ===============================
-
-    let exists = books.some(book => book.isbn === isbn);
-
-    if (exists) {
-
-        alert("A book with this ISBN already exists.");
-
-        return;
-    }
-
-    // ===============================
-    // Create Book Object
-    // ===============================
-
-    let book = {
-
+    const book = {
         image,
         title,
         author,
         isbn,
-        theme,
+        category,
+        description,
         publisher,
         language,
         pages,
         publishedYear,
-        copies,
-        description
-
+        totalCopies: availableCopies,
+        availableCopies
     };
 
-    // ===============================
-    // Save
-    // ===============================
+    try {
+        const response = await fetch("http://localhost:8081/books", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(book)
+        });
 
-    books.push(book);
+        const result = await response.text();
+        alert(result);
 
-    localStorage.setItem("allBooks", JSON.stringify(books));
-
-    alert("Book added successfully.");
-
-    // Redirect
-
-    window.location.href = "manageBooks.html";
-
+        if (response.ok) {
+            window.location.href = "manageBooks.html";
+        }
+    } catch (error) {
+        console.error(error);
+        alert("Unable to save book.");
+    }
 }
 
 // ===============================

@@ -77,32 +77,32 @@
 
                 <div class="row">
                     <span>Full Name</span>
-                    <p>Library User</p>
+                    <p id="fullName">-</p>
                 </div>
 
                 <div class="row">
                     <span>Email</span>
-                    <p>user@email.com</p>
+                    <p id="email">-</p>
                 </div>
 
                 <div class="row">
                     <span>Mobile</span>
-                    <p>9876543210</p>
+                    <p id="phone">-</p>
                 </div>
 
                 <div class="row">
                     <span>Total Borrowed</span>
-                    <p>18 Books</p>
+                    <p id="totalBorrowed">0 Books</p>
                 </div>
 
                 <div class="row">
                     <span>Currently Borrowed</span>
-                    <p>3 Books</p>
+                    <p id="currentlyBorrowed">0 Books</p>
                 </div>
 
                 <div class="row">
                     <span>Overdue Books</span>
-                    <p>1 Book</p>
+                    <p id="overdueBooks">0 Books</p>
                 </div>
 
             </div>
@@ -115,7 +115,7 @@
                     Edit Profile
                 </button>
 
-                <button class="logout">
+                <button type="button" class="logout" onclick="logout()">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     Logout
                 </button>
@@ -125,6 +125,8 @@
         </div>
 
     </section>
+
+    <script src="js/profile.js"></script>
 
 </body>
 

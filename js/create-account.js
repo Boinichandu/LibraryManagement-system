@@ -1,68 +1,88 @@
-// ===============================
-// CREATE ACCOUNT VALIDATION
-// ===============================
-
-// Get Form
 const form = document.querySelector("form");
 
-// Get Input Fields
-const fullName = document.querySelector("input[type='text']");
-const email = document.querySelector("input[type='email']");
-const mobile = document.querySelector("input[type='tel']");
-const password = document.querySelectorAll("input[type='password']")[0];
-const confirmPassword = document.querySelectorAll("input[type='password']")[1];
-const terms = document.getElementById("agree");
-
-// Form Submit
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    // Full Name Validation
-    if (fullName.value.trim() === "") {
-        alert("Please enter your Full Name.");
-        fullName.focus();
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const terms = document.getElementById("agree");
+
+    if (fullName === "") {
+        alert("Please enter Full Name");
         return;
     }
 
-    // Email Validation
-    if (!email.value.includes("@") || !email.value.includes(".")) {
-        alert("Please enter a valid Email Address.");
-        email.focus();
+    if (!email.includes("@")) {
+        alert("Enter a valid Email");
         return;
     }
 
-    // Mobile Validation
-    if (!/^[0-9]{10}$/.test(mobile.value)) {
-        alert("Please enter a valid 10-digit Mobile Number.");
-        mobile.focus();
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("Enter a valid Mobile Number");
         return;
     }
 
-    // Password Length
-    if (password.value.length < 8) {
-        alert("Password must contain at least 8 characters.");
-        password.focus();
+    if (username === "") {
+        alert("Please enter Username");
         return;
     }
 
-    // Password Match
-    if (password.value !== confirmPassword.value) {
-        alert("Passwords do not match.");
-        confirmPassword.focus();
+    if (password.length < 8) {
+        alert("Password must contain at least 8 characters");
         return;
     }
 
-    // Terms & Conditions
+    if (password !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+    }
+
     if (!terms.checked) {
-        alert("Please accept the Library Terms & Conditions.");
+        alert("Please accept Terms & Conditions");
         return;
     }
 
-    // Success Message
-    alert("Account Created Successfully!");
+    const userData = {
+        fullName: fullName,
+        email: email,
+        username: username,
+        password: password,
+        role: "USER"
+    };
 
-    // Redirect to Login Page
-    window.location.href = "login.html";
+    try {
+
+        const response = await fetch("http://localhost:8081/users/register", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(userData)
+
+        });
+
+        const result = await response.text();
+
+        alert(result);
+
+        if (result === "Registration Successful") {
+            window.location.href = "login.html";
+        }
+
+    } catch (error) {
+
+        alert("Unable to connect to server.");
+
+        console.error(error);
+
+    }
 
 });

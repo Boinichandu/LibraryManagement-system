@@ -33,11 +33,11 @@
     </div>
 
     <button class="back-btn"
-            onclick="goDashboard()">
+            onclick="goBack()">
 
         <i class="fa-solid fa-arrow-left"></i>
 
-        Dashboard
+        Back
 
     </button>
 
@@ -45,73 +45,55 @@
 
 <!-- ================= PAGE TITLE ================= -->
 
-<section class="page-title">
+<div class="title">
 
     <h1>
 
-        <i class="fa-solid fa-book-bookmark"></i>
+        <i class="fa-solid fa-book"></i>
 
         Borrow Requests
 
     </h1>
 
-    <p>
+</div>
 
-        Approve or reject users' book borrowing requests.
+<!-- ================= TABLE ================= -->
 
-    </p>
+<div class="table-container">
 
-</section>
+<table>
 
-<!-- ================= SUMMARY ================= -->
+    <thead>
 
-<section class="summary">
+        <tr>
 
-    <div class="summary-card">
+            <th>User</th>
 
-        <i class="fa-solid fa-hourglass-half"></i>
+            <th>Email</th>
 
-        <h3>Pending Requests</h3>
+            <th>Book</th>
 
-        <p id="pendingCount">0</p>
+            <th>ISBN</th>
 
-    </div>
+            <th>Request Date</th>
 
-</section>
+            <th>Status</th>
 
-<!-- ================= SEARCH ================= -->
+            <th>Action</th>
 
-<section class="search-section">
+        </tr>
 
-    <input
-        type="text"
-        id="searchInput"
-        placeholder="Search by user or book..."
-        onkeyup="searchRequests()">
+    </thead>
 
-</section>
+    <tbody id="requestTable">
 
-<!-- ================= REQUEST LIST ================= -->
+        <!-- JavaScript will load requests here -->
 
-<section
-    class="request-container"
-    id="requestContainer">
+    </tbody>
 
-    <!-- Requests will be added dynamically -->
+</table>
 
-</section>
-
-<!-- ================= FOOTER ================= -->
-
-<footer>
-
-    <p>
-
-        © 2026 Library Management System
-
-    </p>
-
-</footer>
+</div>
 
 <script src="../js/admin/borrowRequests.js"></script>
 

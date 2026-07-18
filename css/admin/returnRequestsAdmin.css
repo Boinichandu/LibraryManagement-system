@@ -1,0 +1,364 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+
+}
+
+body{
+
+    background:#f4f7fc;
+
+}
+
+/* ===========================
+        HEADER
+=========================== */
+
+header{
+
+    background:#1d3557;
+    color:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 50px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+}
+
+.logo i{
+
+    font-size:30px;
+    color:#ffd166;
+
+}
+
+.logo h2{
+
+    font-size:28px;
+
+}
+
+.back-btn{
+
+    border:none;
+
+    background:white;
+
+    color:#1d3557;
+
+    padding:12px 22px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:#ffd166;
+
+}
+
+/* ===========================
+          TITLE
+=========================== */
+
+.title{
+
+    text-align:center;
+
+    margin:35px 0 20px;
+
+}
+
+.title h1{
+
+    font-size:34px;
+
+    color:#1d3557;
+
+}
+
+.title p{
+
+    margin-top:8px;
+
+    color:#555;
+
+    font-size:16px;
+
+}
+
+.title i{
+
+    color:#457b9d;
+
+    margin-right:10px;
+
+}
+
+/* ===========================
+        SEARCH
+=========================== */
+
+.search-box{
+
+    width:90%;
+
+    margin:25px auto;
+
+}
+
+.search-box input{
+
+    width:100%;
+
+    padding:14px;
+
+    border:2px solid #457b9d;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:16px;
+
+}
+
+/* ===========================
+      TABLE CONTAINER
+=========================== */
+
+.table-container{
+
+    width:95%;
+
+    margin:30px auto;
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+
+}
+
+/* ===========================
+           TABLE
+=========================== */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    background:#1d3557;
+
+    color:white;
+
+}
+
+th{
+
+    padding:18px;
+
+    text-align:center;
+
+    font-size:16px;
+
+}
+
+td{
+
+    padding:16px;
+
+    text-align:center;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+tbody tr:hover{
+
+    background:#f8fbff;
+
+}
+
+/* ===========================
+        STATUS
+=========================== */
+
+.status{
+
+    color:white;
+
+    padding:8px 15px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+.pending{
+
+    background:#f4a261;
+
+}
+
+.returned{
+
+    background:#2a9d8f;
+
+}
+
+.rejected{
+
+    background:#e63946;
+
+}
+
+/* ===========================
+        BUTTONS
+=========================== */
+
+.approve{
+
+    background:#2a9d8f;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    margin-right:8px;
+
+    transition:.3s;
+
+}
+
+.approve:hover{
+
+    background:#21867a;
+
+}
+
+.reject{
+
+    background:#e63946;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.reject:hover{
+
+    background:#c82333;
+
+}
+
+/* ===========================
+        FOOTER
+=========================== */
+
+footer{
+
+    margin-top:40px;
+
+    background:#1d3557;
+
+    color:white;
+
+    text-align:center;
+
+    padding:18px;
+
+}
+
+/* ===========================
+      RESPONSIVE
+=========================== */
+
+@media(max-width:900px){
+
+    .table-container{
+
+        overflow-x:auto;
+
+    }
+
+    table{
+
+        min-width:900px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+
+        text-align:center;
+
+    }
+
+    .title h1{
+
+        font-size:28px;
+
+    }
+
+}

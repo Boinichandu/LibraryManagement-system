@@ -1,98 +1,49 @@
-// ================================
-// Load Books When Page Opens
-// ================================
-
 window.onload = function () {
-
     loadBooks();
-
 };
 
-// ================================
-// Load Books
-// ================================
+async function loadBooks() {
+    try {
+        const response = await fetch("http://localhost:8081/books");
+        const books = await response.json();
 
-function loadBooks() {
+        localStorage.setItem("allBooks", JSON.stringify(books));
+        document.getElementById("totalBooks").innerText = books.length;
 
-    let books = JSON.parse(localStorage.getItem("allBooks")) || [];
+        const container = document.getElementById("booksContainer");
+        container.innerHTML = "";
 
-    document.getElementById("totalBooks").innerText = books.length;
+        if (!books.length) {
+            container.innerHTML = `<h2 style="text-align:center;color:#777;">No Books Available</h2>`;
+            return;
+        }
 
-    let container = document.getElementById("booksContainer");
-
-    container.innerHTML = "";
-
-    if (books.length === 0) {
-
-        container.innerHTML = `
-            <h2 style="text-align:center;color:#777;">
-                No Books Available
-            </h2>
-        `;
-
-        return;
-
-    }
-
-    books.forEach(book => {
-
-        container.innerHTML += `
-
-        <div class="book-card">
-
-            <img src="${book.image}" alt="${book.title}">
-
-            <div class="book-content">
-
-                <h2>${book.title}</h2>
-
-                <p><strong>Author :</strong> ${book.author}</p>
-
-                <p><strong>ISBN :</strong> ${book.isbn}</p>
-
-                <p><strong>Theme :</strong> ${book.theme}</p>
-
-                <p><strong>Copies :</strong> ${book.copies}</p>
-
-                <div class="buttons">
-
-                    <button class="view-btn"
-                        onclick="viewBook('${book.isbn}')">
-
-                        <i class="fa-solid fa-eye"></i>
-
-                        View
-
-                    </button>
-
-                    <button class="edit-btn"
-                        onclick="editBook('${book.isbn}')">
-
-                        <i class="fa-solid fa-pen"></i>
-
-                        Edit
-
-                    </button>
-
-                    <button class="delete-btn"
-                        onclick="deleteBook('${book.isbn}')">
-
-                        <i class="fa-solid fa-trash"></i>
-
-                        Delete
-
-                    </button>
-
+        books.forEach(book => {
+            container.innerHTML += `
+                <div class="book-card">
+                    <img src="${book.image}" alt="${book.title}">
+                    <div class="book-content">
+                        <h2>${book.title}</h2>
+                        <p><strong>Author :</strong> ${book.author}</p>
+                        <p><strong>ISBN :</strong> ${book.isbn}</p>
+                        <p><strong>Theme :</strong> ${book.category || "General"}</p>
+                        <p><strong>Copies :</strong> ${book.availableCopies}</p>
+                        <div class="buttons">
+                            <button class="view-btn" onclick="viewBook(${book.id})">
+                                <i class="fa-solid fa-eye"></i> View
+                            </button>
+                            <button class="delete-btn" onclick="deleteBook(${book.id})">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
                 </div>
-
-            </div>
-
-        </div>
-
-        `;
-
-    });
-
+            `;
+        });
+    } catch (error) {
+        console.error(error);
+        alert("Unable to load books from server.");
+    }
 }
 
 // ================================
@@ -126,52 +77,30 @@ function searchBooks() {
 
 }
 
-// ================================
-// View Book
-// ================================
-
-function viewBook(isbn) {
-
-    localStorage.setItem("selectedBookISBN", isbn);
-
+function viewBook(bookId) {
+    localStorage.setItem("selectedBookId", bookId);
     window.location.href = "../books.html";
-
 }
 
-// ================================
-// Edit Book
-// ================================
-
-function editBook(isbn) {
-
-    localStorage.setItem("editBookISBN", isbn);
-
-    window.location.href = "editBook.html";
-
-}
-
-// ================================
-// Delete Book
-// ================================
-
-function deleteBook(isbn) {
-
-    let confirmDelete = confirm("Delete this book?");
+async function deleteBook(bookId) {
+    const confirmDelete = confirm("Delete this book?");
 
     if (!confirmDelete) {
-
         return;
-
     }
 
-    let books = JSON.parse(localStorage.getItem("allBooks")) || [];
+    try {
+        const response = await fetch(`http://localhost:8081/books/${bookId}`, {
+            method: "DELETE"
+        });
 
-    books = books.filter(book => book.isbn !== isbn);
-
-    localStorage.setItem("allBooks", JSON.stringify(books));
-
-    loadBooks();
-
+        const message = await response.text();
+        alert(message);
+        loadBooks();
+    } catch (error) {
+        console.error(error);
+        alert("Unable to delete book.");
+    }
 }
 
 // ================================

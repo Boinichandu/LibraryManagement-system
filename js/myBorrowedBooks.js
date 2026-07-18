@@ -1,53 +1,89 @@
 window.onload = function () {
-    renderBooks();
-    updateSummary();
+    loadBorrowedBooks();
 };
 
-function renderBooks() {
+function loadBorrowedBooks() {
 
-    let books = JSON.parse(localStorage.getItem("borrowedBooks")) || [];
+    const userId = localStorage.getItem("userId");
+
+    if (!userId) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    fetch(`http://localhost:8081/borrow/user/${userId}`)
+        .then(response => response.json())
+        .then(data => {
+
+            renderBooks(data);
+            updateSummary(data);
+
+        })
+        .catch(error => console.log(error));
+}
+
+function renderBooks(books) {
 
     let table = document.getElementById("borrowTable");
 
     table.innerHTML = "";
 
-    books.forEach((book) => {
+    books.forEach(book => {
 
         let row = document.createElement("tr");
 
         row.innerHTML = `
+
             <td>${book.title}</td>
+
             <td>${book.author}</td>
+
             <td>${book.isbn}</td>
+
             <td>${book.borrowDate}</td>
+
             <td>${book.dueDate}</td>
-            <td><span class="borrowed">Borrowed</span></td>
+
             <td>
-                <button class="return-btn">Return Book</button>
+                <span class="borrowed">${book.status}</span>
             </td>
+
+            <td>
+                <button class="return-btn"
+                        onclick="returnBook(${book.requestId})">
+                    Return Book
+                </button>
+            </td>
+
         `;
 
-        // Add event listener dynamically
-        row.querySelector(".return-btn").addEventListener("click", function () {
-            returnBook(book);
-        });
-
         table.appendChild(row);
+
     });
+
 }
 
-function returnBook(book) {
+function returnBook(requestId) {
 
-    // store selected book for return request page
-    localStorage.setItem("returnBook", JSON.stringify(book));
+    fetch(`http://localhost:8081/borrow/return/${requestId}`, {
 
-    // redirect to return request page
-    window.location.href = "returnRequest.html";
+        method: "PUT"
+
+    })
+    .then(response => response.text())
+    .then(message => {
+
+        alert(message);
+
+        loadBorrowedBooks();
+
+    })
+    .catch(error => console.log(error));
+
 }
 
-function updateSummary() {
-
-    let books = JSON.parse(localStorage.getItem("borrowedBooks")) || [];
+function updateSummary(books) {
 
     document.getElementById("totalBorrowed").innerText = books.length;
 
@@ -55,14 +91,29 @@ function updateSummary() {
 
     let due = 0;
 
-    books.forEach(b => {
-        if (new Date(b.dueDate) < today) {
-            due++;
+    books.forEach(book => {
+
+        if (book.dueDate) {
+
+            if (new Date(book.dueDate) < today) {
+                due++;
+            }
+
         }
+
     });
 
     document.getElementById("booksDue").innerText = due;
 
-    let score = localStorage.getItem("readerScore") || 80;
-    document.getElementById("readerScore").innerText = score;
+    if (books.length > 0) {
+
+        document.getElementById("readerScore").innerText =
+            books[0].readerScore;
+
+    } else {
+
+        document.getElementById("readerScore").innerText = 0;
+
+    }
+
 }

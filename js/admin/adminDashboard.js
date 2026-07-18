@@ -1,58 +1,48 @@
-// ===============================
-// ADMIN DASHBOARD NAVIGATION
-// ===============================
+window.onload = async function () {
+    await loadSummary();
+};
 
-// Add Book
-function goToAddBook() {
+async function loadSummary() {
+    try {
+        const response = await fetch("http://localhost:8081/users/dashboard-summary");
+        const summary = await response.json();
 
-    window.location.href = "addBook.html";
-
-}
-
-// Manage Books
-function goToManageBooks() {
-
-    window.location.href = "manageBooks.html";
-
-}
-
-// Borrow Requests
-function goToBorrowRequests() {
-
-    window.location.href = "borrowRequests.html";
-
-}
-
-// Return Requests
-function goToReturnRequests() {
-
-    window.location.href = "returnRequestsAdmin.html";
-
-}
-
-// Manage Users
-function goToManageUsers() {
-
-    window.location.href = "manageUsers.html";
-
-}
-
-// Reports
-function goToReports() {
-
-    window.location.href = "reports.html";
-
-}
-
-// Logout
-function logout() {
-
-    let confirmLogout = confirm("Are you sure you want to logout?");
-
-    if (confirmLogout) {
-
-        window.location.href = "adminLogin.html";
-
+        document.getElementById("totalBooks").innerText = summary.totalBooks;
+        document.getElementById("totalUsers").innerText = summary.totalUsers;
+        document.getElementById("borrowedBooks").innerText = summary.borrowedBooks;
+        document.getElementById("pendingRequests").innerText = summary.pendingRequests;
+    } catch (error) {
+        console.error(error);
     }
+}
 
+function goToAddBook() {
+    window.location.href = "addBook.html";
+}
+
+function goToManageBooks() {
+    window.location.href = "manageBooks.html";
+}
+
+function goToBorrowRequests() {
+    window.location.href = "borrowRequests.html";
+}
+
+function goToReturnRequests() {
+    window.location.href = "returnRequestsAdmin.html";
+}
+
+function goToManageUsers() {
+    window.location.href = "manageUsers.html";
+}
+
+function goToReports() {
+    window.location.href = "reports.html";
+}
+
+function logout() {
+    const confirmLogout = confirm("Are you sure you want to logout?");
+    if (confirmLogout) {
+        window.location.href = "../login.html";
+    }
 }

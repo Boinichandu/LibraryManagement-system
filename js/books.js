@@ -3,67 +3,40 @@
 // ================================
 
 window.onload = function () {
-
     loadBookDetails();
-
 };
 
-// ================================
-// Load Selected Book
-// ================================
+async function loadBookDetails() {
+    const bookId = localStorage.getItem("selectedBookId");
 
-function loadBookDetails() {
-
-    let isbn = localStorage.getItem("selectedBookISBN");
-
-    if (!isbn) {
-
+    if (!bookId) {
         alert("No book selected.");
-
         window.location.href = "searchBooks.html";
-
         return;
-
     }
 
-    let books = JSON.parse(localStorage.getItem("allBooks")) || [];
+    try {
+        const response = await fetch(`http://localhost:8081/books/${bookId}`);
+        const book = await response.json();
 
-    let book = books.find(b => b.isbn === isbn);
+        localStorage.setItem("selectedBook", JSON.stringify(book));
 
-    if (!book) {
-
-        alert("Book not found.");
-
+        document.getElementById("bookImage").src = book.image;
+        document.getElementById("title").innerText = book.title;
+        document.getElementById("theme").innerText = book.category || "General";
+        document.getElementById("author").innerText = book.author;
+        document.getElementById("isbn").innerText = book.isbn;
+        document.getElementById("publisher").innerText = book.publisher || "-";
+        document.getElementById("language").innerText = book.language || "-";
+        document.getElementById("pages").innerText = book.pages || 0;
+        document.getElementById("published").innerText = book.publishedYear || "-";
+        document.getElementById("copies").innerText = book.availableCopies || 0;
+        document.getElementById("description").innerText = book.description;
+    } catch (error) {
+        console.error(error);
+        alert("Unable to load book details.");
         window.location.href = "searchBooks.html";
-
-        return;
-
     }
-
-    // Image
-    document.getElementById("bookImage").src = book.image;
-
-    // Details
-    document.getElementById("title").innerText = book.title;
-
-    document.getElementById("theme").innerText = book.theme;
-
-    document.getElementById("author").innerText = book.author;
-
-    document.getElementById("isbn").innerText = book.isbn;
-
-    document.getElementById("publisher").innerText = book.publisher;
-
-    document.getElementById("language").innerText = book.language;
-
-    document.getElementById("pages").innerText = book.pages;
-
-    document.getElementById("published").innerText = book.published;
-
-    document.getElementById("copies").innerText = book.copies;
-
-    document.getElementById("description").innerText = book.description;
-
 }
 
 // ================================
