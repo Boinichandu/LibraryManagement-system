@@ -4,7 +4,7 @@ window.onload = function () {
 
 async function loadBooks() {
     try {
-        const response = await fetch("http://localhost:8081/books");
+        const response = await fetch("https://librarymanagement-system-backend-2.onrender.com/books");
         const books = await response.json();
 
         localStorage.setItem("allBooks", JSON.stringify(books));

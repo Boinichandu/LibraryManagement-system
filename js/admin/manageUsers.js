@@ -4,7 +4,7 @@ window.onload = function () {
 
 async function loadUsers() {
     try {
-        const response = await fetch("http://localhost:8081/users");
+        const response = await fetch("https://librarymanagement-system-backend-2.onrender.com/users");
         const users = await response.json();
         const table = document.getElementById("userTable");
         table.innerHTML = "";
@@ -48,7 +48,7 @@ async function deleteUser(userId) {
     if (!confirmDelete) return;
 
     try {
-        const response = await fetch(`http://localhost:8081/users/${userId}`, { method: "DELETE" });
+        const response = await fetch(`https://librarymanagement-system-backend-2.onrender.com/users/${userId}`, { method: "DELETE" });
         const message = await response.text();
         alert(message);
         loadUsers();

@@ -12,7 +12,7 @@ function loadBorrowedBooks() {
         return;
     }
 
-    fetch(`http://localhost:8081/borrow/user/${userId}`)
+    fetch(`https://librarymanagement-system-backend-2.onrender.com/borrow/user/${userId}`)
         .then(response => response.json())
         .then(data => {
 
@@ -66,7 +66,7 @@ function renderBooks(books) {
 
 function returnBook(requestId) {
 
-    fetch(`http://localhost:8081/borrow/return/${requestId}`, {
+    fetch(`https://librarymanagement-system-backend-2.onrender.com/borrow/return/${requestId}`, {
 
         method: "PUT"
 

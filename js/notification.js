@@ -11,7 +11,7 @@ async function loadNotifications() {
     }
 
     try {
-        const response = await fetch(`http://localhost:8081/borrow/notifications/${userId}`);
+        const response = await fetch(`https://librarymanagement-system-backend-2.onrender.com/borrow/notifications/${userId}`);
         const notifications = await response.json();
         const container = document.getElementById("notificationContainer");
 

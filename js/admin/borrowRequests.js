@@ -4,7 +4,7 @@ window.onload = function () {
 
 async function loadRequests() {
     try {
-        const response = await fetch("http://localhost:8081/borrow/admin/borrow-requests");
+        const response = await fetch("https://librarymanagement-system-backend-2.onrender.com/borrow/admin/borrow-requests");
         const requests = await response.json();
         const table = document.getElementById("requestTable");
         table.innerHTML = "";
@@ -38,7 +38,7 @@ async function loadRequests() {
 
 async function approveRequest(requestId) {
     try {
-        const response = await fetch(`http://localhost:8081/borrow/approve/${requestId}`, { method: "PUT" });
+        const response = await fetch(`https://librarymanagement-system-backend-2.onrender.com/borrow/approve/${requestId}`, { method: "PUT" });
         const message = await response.text();
         alert(message);
         loadRequests();
@@ -50,7 +50,7 @@ async function approveRequest(requestId) {
 
 async function rejectRequest(requestId) {
     try {
-        const response = await fetch(`http://localhost:8081/borrow/reject/${requestId}`, { method: "PUT" });
+        const response = await fetch(`https://librarymanagement-system-backend-2.onrender.com/borrow/reject/${requestId}`, { method: "PUT" });
         const message = await response.text();
         alert(message);
         loadRequests();

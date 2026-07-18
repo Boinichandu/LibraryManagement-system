@@ -11,7 +11,7 @@ async function loadProfile() {
     }
 
     try {
-        const response = await fetch(`http://localhost:8081/users/${userId}/profile`);
+        const response = await fetch(`https://librarymanagement-system-backend-2.onrender.com/users/${userId}/profile`);
 
         if (!response.ok) {
             throw new Error("Profile fetch failed");

@@ -16,7 +16,7 @@ async function loadBookDetails() {
     }
 
     try {
-        const response = await fetch(`http://localhost:8081/books/${bookId}`);
+        const response = await fetch(`https://librarymanagement-system-backend-2.onrender.com/books/${bookId}`);
         const book = await response.json();
 
         localStorage.setItem("selectedBook", JSON.stringify(book));

@@ -4,7 +4,7 @@ window.onload = function () {
 
 async function loadReturnRequests() {
     try {
-        const response = await fetch("http://localhost:8081/borrow/admin/return-requests");
+        const response = await fetch("https://librarymanagement-system-backend-2.onrender.com/borrow/admin/return-requests");
         const requests = await response.json();
         const table = document.getElementById("returnTable");
         table.innerHTML = "";
@@ -48,7 +48,7 @@ function searchReturnRequest() {
 
 async function acceptReturn(requestId) {
     try {
-        const response = await fetch(`http://localhost:8081/borrow/approve-return/${requestId}`, { method: "PUT" });
+        const response = await fetch(`https://librarymanagement-system-backend-2.onrender.com/borrow/approve-return/${requestId}`, { method: "PUT" });
         const message = await response.text();
         alert(message);
         loadReturnRequests();
@@ -60,7 +60,7 @@ async function acceptReturn(requestId) {
 
 async function rejectReturn(requestId) {
     try {
-        const response = await fetch(`http://localhost:8081/borrow/reject/${requestId}`, { method: "PUT" });
+        const response = await fetch(`https://librarymanagement-system-backend-2.onrender.com/borrow/reject/${requestId}`, { method: "PUT" });
         const message = await response.text();
         alert(message);
         loadReturnRequests();

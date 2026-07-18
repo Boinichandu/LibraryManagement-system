@@ -22,7 +22,7 @@ function confirmBorrow() {
         return;
     }
 
-    fetch("http://localhost:8081/borrow/request", {
+    fetch("https://librarymanagement-system-backend-2.onrender.com/borrow/request", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
